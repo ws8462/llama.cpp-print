@@ -3028,6 +3028,19 @@ static thread_ret_t ggml_graph_compute_thread(void * data) {
         printf("=======================================\n");
         printf("%s\n", node->name);
         printf("%s\n", ggml_op_name(node->op));
+        printf("%s\n", ggml_type_to_string(node->type));
+        if (node->src[0]) {
+            printf("src[0] name      : %s\n", node->src[0]->name);
+            printf("src[0] rank      : %" PRId64 " \n", ggml_n_dims(node->src[0]));
+            printf("src[0] shape     : [%lld, %lld, %lld, %lld]\n", node->src[0]->ne[3], node->src[0]->ne[2], node->src[0]->ne[1], node->src[0]->ne[0]);
+            printf("src[0] type      : %s\n", ggml_type_to_string(node->src[0]->type));
+        }
+        if (node->src[1]) {
+            printf("src[1] name      : %s\n", node->src[1]->name);
+            printf("src[1] rank      : %" PRId64 " \n", ggml_n_dims(node->src[1]));
+            printf("src[1] shape     : [%lld, %lld, %lld, %lld]\n", node->src[1]->ne[3], node->src[1]->ne[2], node->src[1]->ne[1], node->src[1]->ne[0]);
+            printf("src[1] type      : %s\n", ggml_type_to_string(node->src[1]->type));
+        }
         printf("%dth thread among %d threads\n", state->ith, &tp->n_threads_cur);
         printf("compute_duration: %f ms\n", compute_duration);
         printf("sync_duration: %f ms\n", sync_duration);
